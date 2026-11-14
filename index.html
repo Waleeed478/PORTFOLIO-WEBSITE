@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Mohammed Waleed Hasan — AI Automation Engineer</title>
+    <meta
+      name="description"
+      content="Mohammed Waleed Hasan — AI automation engineer building systems for real estate: n8n workflows, RAG pipelines and lead-qualification bots."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mohammed Waleed Hasan — AI Automation Engineer" />
+    <meta
+      property="og:description"
+      content="AI automation engineer building systems for real estate: n8n workflows, RAG pipelines and lead-qualification bots."
+    />
+    <meta name="theme-color" content="#050505" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!--
+      Fonts: Google Fonts CDN, loaded WITHOUT blocking first paint.
+      preconnect → skips DNS/TLS round trips; preload → fetches the CSS early;
+      media="print" → applied but not render-blocking until src/lib/fonts.js
+      flips it to "all" (no inline handler, so the strict CSP holds).
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
+    />
+    <link
+      id="google-fonts"
+      rel="stylesheet"
+      media="print"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
+    />
+
+    <!--
+      Hero image preload: starts the LCP download in parallel with the JS bundle
+      instead of waiting for React to render. Must match the <source> srcset/sizes
+      in src/components/hero/HeroPortrait.jsx. type= makes non-WebP browsers skip it.
+    -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      fetchpriority="high"
+      imagesrcset="/src/assets/images/optimized/subject-360.webp 360w, /src/assets/images/optimized/subject-480.webp 480w, /src/assets/images/optimized/subject-720.webp 720w, /src/assets/images/optimized/subject-960.webp 960w, /src/assets/images/optimized/subject-1280.webp 1280w"
+      imagesizes="(min-width: 1024px) 43vh, 24vh"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

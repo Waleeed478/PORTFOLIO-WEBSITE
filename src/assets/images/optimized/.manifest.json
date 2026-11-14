@@ -1,0 +1,16 @@
+{
+  "src/assets/images/optimized/subject-360.webp": "{\"src\":\"src/assets/images/Subject.png\",\"hash\":\"b42161115e8059d5\",\"settings\":{\"w\":360,\"webp\":{\"quality\":75,\"alphaQuality\":90,\"effort\":6,\"smartSubsample\":true}}}",
+  "src/assets/images/optimized/subject-480.webp": "{\"src\":\"src/assets/images/Subject.png\",\"hash\":\"b42161115e8059d5\",\"settings\":{\"w\":480,\"webp\":{\"quality\":75,\"alphaQuality\":90,\"effort\":6,\"smartSubsample\":true}}}",
+  "src/assets/images/optimized/subject-720.webp": "{\"src\":\"src/assets/images/Subject.png\",\"hash\":\"b42161115e8059d5\",\"settings\":{\"w\":720,\"webp\":{\"quality\":75,\"alphaQuality\":90,\"effort\":6,\"smartSubsample\":true}}}",
+  "src/assets/images/optimized/subject-960.webp": "{\"src\":\"src/assets/images/Subject.png\",\"hash\":\"b42161115e8059d5\",\"settings\":{\"w\":960,\"webp\":{\"quality\":75,\"alphaQuality\":90,\"effort\":6,\"smartSubsample\":true}}}",
+  "src/assets/images/optimized/subject-1280.webp": "{\"src\":\"src/assets/images/Subject.png\",\"hash\":\"b42161115e8059d5\",\"settings\":{\"w\":1280,\"webp\":{\"quality\":75,\"alphaQuality\":90,\"effort\":6,\"smartSubsample\":true}}}",
+  "src/assets/images/optimized/subject-720.png": "{\"src\":\"src/assets/images/Subject.png\",\"hash\":\"b42161115e8059d5\",\"settings\":{\"width\":720,\"format\":\"png\"}}",
+  "src/assets/images/optimized/rag-architecture-640.webp": "{\"src\":\"src/assets/images/RAG architecture diagram.png\",\"hash\":\"47b5ccd5e6a414c0\",\"settings\":{\"w\":640,\"webp\":{\"quality\":86,\"effort\":6,\"smartSubsample\":true}}}",
+  "src/assets/images/optimized/rag-architecture-1376.webp": "{\"src\":\"src/assets/images/RAG architecture diagram.png\",\"hash\":\"47b5ccd5e6a414c0\",\"settings\":{\"w\":1376,\"webp\":{\"quality\":86,\"effort\":6,\"smartSubsample\":true}}}",
+  "src/assets/images/optimized/rag-architecture-1376.jpg": "{\"src\":\"src/assets/images/RAG architecture diagram.png\",\"hash\":\"47b5ccd5e6a414c0\",\"settings\":{\"width\":1376,\"format\":\"jpg\"}}",
+  "src/assets/images/optimized/n8n-workflow-800.webp": "{\"src\":\"src/assets/images/N8N WORKFLOW.jpg\",\"hash\":\"a652aea8396ac335\",\"settings\":{\"w\":800,\"webp\":{\"quality\":86,\"effort\":6,\"smartSubsample\":true}}}",
+  "src/assets/images/optimized/n8n-workflow-1600.webp": "{\"src\":\"src/assets/images/N8N WORKFLOW.jpg\",\"hash\":\"a652aea8396ac335\",\"settings\":{\"w\":1600,\"webp\":{\"quality\":86,\"effort\":6,\"smartSubsample\":true}}}",
+  "src/assets/images/optimized/n8n-workflow-1600.jpg": "{\"src\":\"src/assets/images/N8N WORKFLOW.jpg\",\"hash\":\"a652aea8396ac335\",\"settings\":{\"width\":1600,\"format\":\"jpg\"}}",
+  "src/assets/videos/optimized/promo-720.mp4": "{\"src\":\"src/assets/videos/promo.MP4\",\"hash\":\"f8752ce2726d5e5b\",\"settings\":{\"width\":720,\"trimEndAt\":null,\"codec\":\"h264-crf30\"}}",
+  "src/assets/videos/optimized/promo-poster.jpg": "{\"src\":\"src/assets/videos/promo.MP4\",\"hash\":\"f8752ce2726d5e5b\",\"settings\":{\"width\":720,\"trimEndAt\":null,\"at\":1}}"
+}
