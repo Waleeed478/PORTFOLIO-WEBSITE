@@ -1,36 +1,48 @@
 import Section from '../components/ui/Section';
 import SectionHeading from '../components/ui/SectionHeading';
-import TiltedSplit from '../components/ui/TiltedSplit';
+import GradientBlob from '../components/ui/GradientBlob';
 import DemoCard from '../components/proof/DemoCard';
-import { demos, proofSection } from '../content/site';
+import Capstone from './Capstone';
+import { demos, otherProjects, proofSection } from '../content/site';
 
 export default function Proof() {
   const [video, workflow, diagram] = demos;
 
   return (
-    <Section id="proof" labelledBy="proof-title" className="py-section">
-      <TiltedSplit />
+    <Section id="work" labelledBy="work-title">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <GradientBlob className="-right-[24vmax] top-[25%] w-[58vmax] opacity-45" duration={40} delay={-12} />
+      </div>
 
       <div className="container-page">
-        <SectionHeading
-          id="proof-title"
-          index={proofSection.index}
-          eyebrow={proofSection.eyebrow}
-          title={proofSection.title}
-          lead={proofSection.lead}
-        />
+        <SectionHeading id="work-title" title={proofSection.title} lead={proofSection.lead} />
 
-        {/* Collage: portrait video left, two landscape cards layered on the right. */}
-        <div className="mt-14 grid gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-0">
-          <div data-reveal className="mx-auto w-full max-w-sm lg:col-span-4 lg:row-span-2 lg:mx-0 lg:max-w-none lg:pr-4">
-            <DemoCard demo={video} tilt="-1.5deg" />
+        <div className="mt-14 grid gap-5 lg:grid-cols-12 lg:gap-6">
+          <div data-reveal className="lg:col-span-5 lg:row-span-2">
+            <DemoCard demo={video} className="collage-card--tall" />
           </div>
-          <div data-reveal className="relative z-10 lg:col-span-8 lg:-ml-4 lg:pt-6">
-            <DemoCard demo={workflow} tilt="1.2deg" cardSizes="(min-width: 1024px) 50vw, 92vw" />
+          <div data-reveal className="lg:col-span-7">
+            <DemoCard demo={workflow} cardSizes="(min-width: 1024px) 50vw, 92vw" />
           </div>
-          <div data-reveal className="lg:col-span-7 lg:col-start-6 lg:-mt-2 lg:ml-10">
-            <DemoCard demo={diagram} tilt="-0.8deg" cardSizes="(min-width: 1024px) 45vw, 92vw" />
+          <div data-reveal className="lg:col-span-7">
+            <DemoCard demo={diagram} cardSizes="(min-width: 1024px) 50vw, 92vw" />
           </div>
+          <div data-reveal className="lg:col-span-8">
+            <Capstone className="h-full" />
+          </div>
+          {otherProjects.map((project) => (
+            <article key={project.id} data-reveal className="text-card lg:col-span-4">
+              <p className="text-small text-ember-300">{project.label}</p>
+              <h3 className="mt-3 text-h3">{project.title}</h3>
+              <p className="mt-3 text-fog-400">{project.description}</p>
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-fog-300 marker:text-ember-400">
+                {project.features.map((feature) => (
+                  <li key={feature}>{feature}</li>
+                ))}
+              </ul>
+              <p className="mt-5 border-t border-ink-600 pt-4 text-small text-fog-400">{project.credit}</p>
+            </article>
+          ))}
         </div>
       </div>
     </Section>

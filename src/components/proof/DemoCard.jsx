@@ -8,10 +8,10 @@ import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { PROOF_MEDIA } from './proofMedia';
 
 /**
- * One demo in the collage. The media area is a button that opens the full-size
+ * One demo in Featured work. The media area is a button that opens the full-size
  * lightbox; every card carries a "Demo build" badge and footer label.
  */
-export default function DemoCard({ demo, tilt, cardSizes }) {
+export default function DemoCard({ demo, cardSizes, className = '' }) {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   const reducedMotion = usePrefersReducedMotion();
@@ -19,7 +19,7 @@ export default function DemoCard({ demo, tilt, cardSizes }) {
   const isVideo = demo.kind === 'video';
 
   return (
-    <CollageCard tilt={tilt}>
+    <CollageCard className={className}>
       <button
         type="button"
         className="collage-media"
@@ -28,7 +28,7 @@ export default function DemoCard({ demo, tilt, cardSizes }) {
         onClick={() => setOpen(true)}
       >
         {isVideo ? (
-          <AutoplayVideo video={media} className="block aspect-[9/16] w-full object-cover" />
+          <AutoplayVideo video={media} className="block aspect-[4/5] size-full object-cover object-[50%_30%]" />
         ) : (
           <Picture
             image={media}
@@ -43,13 +43,10 @@ export default function DemoCard({ demo, tilt, cardSizes }) {
         </span>
       </button>
 
-      <div className="p-5 sm:p-6">
-        <p className="font-display text-micro font-medium uppercase text-ink-500">{demo.meta}</p>
-        <h3 className="mt-2 text-h3 text-ink-950">{demo.title}</h3>
-        <p className="mt-2 text-small text-ink-600">{demo.description}</p>
-        <p className="mt-5 border-t border-ink-950/10 pt-3 font-display text-micro font-medium uppercase text-ink-500">
-          Demo build · not a client deliverable
-        </p>
+      <div className="collage-card__body">
+        <h3 className="text-h3">{demo.title}</h3>
+        <p className="mt-3 text-fog-400">{demo.description}</p>
+        <p className="mt-4 text-small text-fog-500">{demo.meta}</p>
       </div>
 
       <MediaLightbox open={open} onClose={close} label={demo.title}>
