@@ -3,28 +3,26 @@ import { Send } from 'lucide-react';
 import { contact } from '../../content/site';
 
 /**
- * Web3Forms contact form.
+ * Contact form. By default it opens the visitor's own email app with the
+ * message filled in, so it needs no account or key.
  *
- * The Web3Forms access key is a PUBLIC identifier by design: it can only
- * deliver submissions to the inbox it was issued for and can't read anything.
- * It still lives in an env var (VITE_WEB3FORMS_ACCESS_KEY, gitignored
- * .env.local + Vercel project settings) so it's configured per environment,
- * never hard-coded in source.
+ * Optional: if VITE_WEB3FORMS_ACCESS_KEY is set (a public identifier by
+ * design), messages are sent through Web3Forms without leaving the page.
  *
- * Spam: a hidden `botcheck` honeypot. If it's ticked, nothing is sent (and
- * Web3Forms would reject it server-side anyway).
+ * Spam: a hidden `botcheck` honeypot. If it's ticked, nothing is sent.
  */
 const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
 const ENDPOINT = 'https://api.web3forms.com/submit';
 
 const MESSAGES = {
   sending: 'Sending…',
+  mailto: `Your email app should open with the message ready. If it doesn’t, write to ${contact.email}.`,
   success: 'Thanks — your message has been sent.',
   error: `Something went wrong. You can email me directly at ${contact.email}.`,
 };
 
 export default function ContactForm() {
-  const [status, setStatus] = useState('idle'); // idle | sending | success | error
+  const [status, setStatus] = useState('idle'); // idle | sending | mailto | success | error
 
   async function onSubmit(e) {
     e.preventDefault();
@@ -41,8 +39,13 @@ export default function ContactForm() {
       setStatus('success');
       return;
     }
+    // Hand the message to the visitor's own email app. mailto: links use \r\n
+    // for line breaks.
     if (!ACCESS_KEY) {
-      setStatus('error');
+      const subject = encodeURIComponent(`Portfolio message from ${data.get('name')}`);
+      const body = encodeURIComponent(`${data.get('message')}\r\n\r\n${data.get('name')}\r\n${data.get('email')}`);
+      window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;
+      setStatus('mailto');
       return;
     }
 
@@ -82,12 +85,6 @@ export default function ContactForm() {
       className="relative rounded-card border border-ink-700 bg-ink-900/80 p-6 sm:p-8"
       aria-describedby="contact-form-status"
     >
-      {!ACCESS_KEY && (
-        <p className="mb-6 rounded-xl border border-dashed border-ember-400/50 px-4 py-3 text-small text-ember-300">
-          [PLACEHOLDER: Web3Forms access key — set VITE_WEB3FORMS_ACCESS_KEY in .env.local and in Vercel]
-        </p>
-      )}
-
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="cf-name" className="field-label">
@@ -147,7 +144,7 @@ export default function ContactForm() {
           aria-live="polite"
           className={`text-small ${status === 'error' ? 'text-ember-300' : 'text-fog-300'}`}
         >
-          {status === 'success' || status === 'error' ? MESSAGES[status] : ''}
+          {status === 'idle' || sending ? '' : MESSAGES[status]}
         </p>
       </div>
     </form>

@@ -28,9 +28,6 @@
   --text-h2: clamp(2rem, 1.45rem + 2.4vw, 3.5rem);
   --text-h2--line-height: 1.04;
   --text-h2--letter-spacing: -0.03em;
-  --text-display: clamp(2.75rem, 1.6rem + 5.6vw, 7rem);
-  --text-display--line-height: 0.94;
-  --text-display--letter-spacing: -0.045em;
 
   /* Palette: black base + ember (orange) accents */
   --color-*: initial;
@@ -71,13 +68,6 @@
   padding-inline: var(--spacing-gutter);
 }
 
-@utility text-gradient-ember {
-  background-image: var(--gradient-ember);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 /* ==========================================================================
    Base
    ========================================================================== */
@@ -85,8 +75,7 @@
   :root {
     color-scheme: dark;
     --gradient-ember: linear-gradient(135deg, #ffb36b 0%, #ff7a1f 42%, #f04e00 100%);
-    --gradient-ember-line: linear-gradient(90deg, transparent, #ff9142 20%, #f25200 50%, #ff9142 80%, transparent);
-  }
+      }
 
   html {
     background-color: var(--color-ink-950);
@@ -131,24 +120,106 @@
    Components
    ========================================================================== */
 @layer components {
-  /* --- Eyebrow label ---------------------------------------------------- */
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: var(--text-micro);
-    line-height: var(--text-micro--line-height);
-    letter-spacing: var(--text-micro--letter-spacing);
-    text-transform: uppercase;
-    color: var(--color-fog-400);
-  }
-  .eyebrow::before {
+  /* --- Section title: ember dash after the words -------------------------- */
+  .section-title::after {
     content: "";
-    width: 1.75rem;
-    height: 1px;
+    display: inline-block;
+    width: 0.7em;
+    height: 0.06em;
+    margin-left: 0.3em;
+    vertical-align: 0.26em;
     background: var(--gradient-ember);
+  }
+
+  /* --- Site header -------------------------------------------------------- */
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+  }
+  /* The background is its own layer, so only its opacity animates. */
+  .site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: rgb(5 5 5 / 0.96);
+    border-bottom: 1px solid var(--color-ink-700);
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+  .site-header.is-scrolled::before,
+  .site-header[data-open="true"]::before {
+    opacity: 1;
+  }
+  /* The hero already shows the name, so the header's copy appears after it. */
+  .site-header__name {
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+  .is-scrolled .site-header__name,
+  [data-open="true"] .site-header__name,
+  .site-header__name:focus-visible {
+    opacity: 1;
+  }
+  .site-nav ul {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .site-nav__link {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.875rem;
+    font-size: var(--text-small);
+    font-weight: 500;
+    color: var(--color-fog-300);
+    transition: color 200ms ease;
+  }
+  .site-nav__link:hover {
+    color: var(--color-ember-300);
+  }
+  @media (max-width: 47.99rem) {
+    .site-nav {
+      position: absolute;
+      inset: 100% 0 auto;
+      padding: 0.5rem var(--spacing-gutter) 1.25rem;
+      background-color: var(--color-ink-950);
+      border-bottom: 1px solid var(--color-ink-700);
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition:
+        opacity 220ms ease,
+        transform 220ms var(--ease-out-expo),
+        visibility 0s 220ms;
+    }
+    [data-open="true"] .site-nav {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition-delay: 0s;
+    }
+    .site-nav ul {
+      flex-direction: column;
+      gap: 0;
+    }
+    .site-nav__link {
+      min-height: 3.25rem;
+      padding-inline: 0;
+      font-family: var(--font-display);
+      font-size: var(--text-h3);
+      color: var(--color-fog-50);
+    }
+  }
+  .site-header .skip-link {
+    position: absolute;
+    left: var(--spacing-gutter);
+    top: 0.5rem;
+    z-index: 1;
+  }
+  .site-header .skip-link:not(:focus-visible) {
+    transform: translateY(-200%);
   }
 
   /* --- Buttons (links styled as buttons) -------------------------------- */
@@ -234,63 +305,56 @@
     box-decoration-break: clone;
   }
 
-  /* --- Section divider --------------------------------------------------- */
-  .divider-ember {
-    height: 1px;
-    background: var(--gradient-ember-line);
-    opacity: 0.55;
-  }
-
-  /* --- Tilted two-tone background split (static transform) -------------- */
-  .tilted-split {
-    position: absolute;
-    left: -10%;
-    right: -10%;
-    top: 34%;
-    bottom: -40%;
-    background-color: var(--color-ink-850);
-    border-top: 1px solid rgb(255 145 66 / 0.22);
-    transform: skewY(-6deg);
-    transform-origin: top left;
-  }
-  .tilted-split--mirror {
-    transform: skewY(6deg);
-    transform-origin: top right;
-  }
-
-  /* --- Collage cards (white, slightly rotated, layered) ------------------ */
+  /* --- Project cards ------------------------------------------------------ */
   .collage-card {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     overflow: hidden;
     border-radius: var(--radius-card);
-    background-color: var(--color-fog-50);
-    color: var(--color-ink-700);
-    box-shadow:
-      0 30px 60px -20px rgb(0 0 0 / 0.7),
-      0 0 0 1px rgb(255 255 255 / 0.06);
-    /* Half tilt on small screens, full tilt from lg. `rotate`/`translate` are
-       separate properties from GSAP's `transform` on the wrapper. */
-    rotate: calc(var(--tilt, 0deg) * 0.5);
-    transition: translate 400ms var(--ease-out-expo);
+    border: 1px solid var(--color-ink-600);
+    background-color: var(--color-ink-900);
   }
-  @media (min-width: 64rem) {
-    .collage-card {
-      rotate: var(--tilt, 0deg);
+  .collage-card__body {
+    padding: 1.5rem;
+  }
+  @media (min-width: 40rem) {
+    .collage-card__body {
+      padding: 1.75rem 2rem 2rem;
     }
   }
-  @media (hover: hover) {
-    .collage-card:hover,
-    .collage-card:focus-within {
-      translate: 0 -6px;
-    }
+  /* The capstone carries the warm light from the hero. */
+  .collage-card--lit {
+    background-image: radial-gradient(120% 110% at 100% 0%, rgb(194 63 0 / 0.42), transparent 62%);
+  }
+  .text-card {
+    padding: 1.5rem;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-ink-600);
+    background-color: var(--color-ink-900);
   }
   .collage-media {
     position: relative;
     display: block;
     width: 100%;
     overflow: hidden;
-    background-color: var(--color-ink-900);
+    background-color: var(--color-ink-800);
     cursor: zoom-in;
+  }
+  .collage-media:focus-visible {
+    outline-offset: -4px;
+  }
+  /* Tall card: the video fills whatever height its neighbours set. */
+  @media (min-width: 64rem) {
+    .collage-card--tall .collage-media {
+      flex: 1 1 0;
+      min-height: 24rem;
+    }
+    .collage-card--tall .collage-media video {
+      position: absolute;
+      inset: 0;
+    }
   }
   .collage-media__hint {
     position: absolute;
@@ -298,32 +362,29 @@
     bottom: 0.75rem;
     display: grid;
     place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 2.5rem;
+    height: 2.5rem;
     border-radius: 9999px;
-    background-color: rgb(5 5 5 / 0.72);
+    background-color: rgb(5 5 5 / 0.8);
     color: var(--color-fog-50);
-    opacity: 0.85;
-    transition: opacity 300ms ease;
+    transition: transform 300ms var(--ease-out-expo);
   }
   .collage-media:hover .collage-media__hint,
   .collage-media:focus-visible .collage-media__hint {
-    opacity: 1;
+    transform: scale(1.12);
   }
   .demo-badge {
     position: absolute;
     left: 0.75rem;
     top: 0.75rem;
-    padding: 0.375rem 0.75rem;
+    padding: 0.4rem 0.75rem;
     border-radius: 9999px;
     background-image: var(--gradient-ember);
     color: var(--color-ink-950);
-    font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 600;
     font-size: var(--text-micro);
     line-height: 1;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0;
   }
 
   /* --- Tags / pills ------------------------------------------------------- */
@@ -338,42 +399,88 @@
     letter-spacing: 0.04em;
     color: var(--color-fog-300);
   }
-  .tag--light {
-    border-color: rgb(5 5 5 / 0.14);
-    color: var(--color-ink-700);
-    background-color: rgb(5 5 5 / 0.03);
+  /* --- Focus areas: one ruled panel, four cells --------------------------- */
+  .focus-grid {
+    display: grid;
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--color-ink-600);
+    border-radius: var(--radius-card);
+    background-color: var(--color-ink-600);
   }
-
-  /* --- Focus card ----------------------------------------------------------- */
+  @media (min-width: 48rem) {
+    .focus-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
   .focus-card {
     position: relative;
     isolation: isolate;
-    border-radius: var(--radius-card);
-    border: 1px solid var(--color-ink-700);
-    background-color: rgb(15 15 17 / 0.85);
-    transition: translate 400ms var(--ease-out-expo);
+    background-color: var(--color-ink-900);
   }
-  .focus-card::after {
+  .focus-card::before {
     content: "";
     position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    border: 1px solid rgb(255 145 66 / 0.6);
-    opacity: 0;
-    pointer-events: none;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(90% 120% at 0% 0%, rgb(194 63 0 / 0.32), transparent 70%);
+    opacity: 0.25;
     transition: opacity 400ms ease;
   }
   @media (hover: hover) {
-    .focus-card:hover {
-      translate: 0 -4px;
-    }
-    .focus-card:hover::after {
+    .focus-card:hover::before {
       opacity: 1;
     }
   }
-  .icon-disc {
-    background-image: var(--gradient-ember);
-    color: var(--color-ink-950);
+
+  /* --- Process: nodes joined by a wire ------------------------------------ */
+  .process {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .process__step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: 1.25rem;
+  }
+  .process__node {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 1rem;
+    border: 1px solid rgb(255 145 66 / 0.55);
+    background-color: var(--color-ink-900);
+    color: var(--color-ember-300);
+  }
+  .process__step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 2rem;
+    top: 4rem;
+    bottom: -2.5rem;
+    width: 1px;
+    background-color: rgb(255 145 66 / 0.35);
+  }
+  @media (min-width: 64rem) {
+    .process {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+    .process__step {
+      grid-template-columns: 1fr;
+      align-content: start;
+      gap: 1.5rem;
+    }
+    .process__step:not(:last-child)::before {
+      left: 4rem;
+      right: -2rem;
+      top: 2rem;
+      bottom: auto;
+      width: auto;
+      height: 1px;
+    }
   }
 
   /* --- Form fields ---------------------------------------------------------- */
@@ -497,143 +604,160 @@
     animation: blob-drift var(--blob-duration, 32s) ease-in-out var(--blob-delay, 0s) infinite alternate;
   }
 
-  /* --- Hero headline glow (opacity-only on a pre-blurred layer) ---------- */
-  .glow-text {
+  /* --- Hero ----------------------------------------------------------------
+     All sizes derive from --first / --last, which follow the container width
+     (cqi) but are capped by viewport height, so the name, photo and buttons
+     fit on short laptop screens too. */
+  .hero-layout {
+    container-type: inline-size;
+    padding-top: 5rem;
+  }
+  .hero-name,
+  .hero-stage {
+    --first: 18.2cqi;
+    --last: 14.6cqi;
+    /* How far the photo climbs over "Waleed Hasan". Less than one line, so it
+       can never reach "Mohammed". */
+    --overlap: calc(var(--last) * 0.42);
+  }
+  .hero-name {
+    font-weight: 700;
+    line-height: 0.86;
+    letter-spacing: -0.055em;
+    white-space: nowrap;
+  }
+  .hero-name__first,
+  .hero-name__last {
+    display: block;
+    margin-left: -0.05em;
+  }
+  .hero-name__first {
+    font-size: var(--first);
+    color: var(--color-fog-50);
+  }
+  .hero-name__last {
+    font-size: var(--last);
+    font-weight: 500;
+    padding-top: 0.06em;
+    padding-bottom: 0.1em;
+    background-image: linear-gradient(180deg, #ff9142 0%, #c23f00 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-stage {
     position: relative;
-    isolation: isolate;
   }
-  .glow-text__layer {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    color: var(--color-ember-500);
-    filter: blur(22px);
-    opacity: 0.35;
+  .hero-figure {
+    position: relative;
+    z-index: 1;
+    left: 50%;
+    translate: -50% 0;
+    width: min(108cqi, max(54svh, 18rem));
+    aspect-ratio: 1;
+    margin-top: calc(var(--overlap) * -1);
     pointer-events: none;
-    user-select: none;
-    will-change: opacity;
-  }
-  /* Pulse starts when the hero reveal lights the title (Hero.jsx sets data-lit).
-     Without it — e.g. reduced motion — the glow simply rests at 0.35. */
-  .glow-text[data-lit] .glow-text__layer {
-    animation:
-      glow-in 2.6s var(--ease-out-expo) 0.1s both,
-      glow-breathe 7s ease-in-out 2.7s infinite;
-  }
-
-  /* --- Hero portrait ------------------------------------------------------ */
-  /* Soft shadow beneath/behind the figure. On the OUTER wrapper (no mask) so
-     the shadow is never clipped to the image box. Static: painted once. */
-  .hero-portrait {
-    filter: drop-shadow(0 28px 36px rgb(0 0 0 / 0.55)) drop-shadow(0 6px 12px rgb(0 0 0 / 0.35));
-  }
-  /* Bottom fade for photo + tint together; also isolates the blend group so
-     the tint only ever mixes with the photo, never the disc behind it. */
-  .hero-portrait__fade {
-    isolation: isolate;
-    mask-image: linear-gradient(to bottom, #000 74%, transparent 99%);
-  }
-  /* Colour overlay clipped to the cutout's own alpha (the mask is the very
-     image the browser already downloaded — see HeroPortrait.jsx). Until it
-     loads, the fallback mask hides the tint completely. */
-  .hero-portrait__tint {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(
-      180deg,
-      rgb(255 145 66 / 0.95) 0%,
-      rgb(242 82 0 / 0.8) 55%,
-      rgb(140 40 0 / 0.9) 100%
-    );
-    mix-blend-mode: soft-light;
-    mask-image: var(--tint-mask, linear-gradient(transparent, transparent));
-    mask-size: 100% 100%;
-    mask-repeat: no-repeat;
-    opacity: 0;
-    transition: opacity 900ms ease;
-  }
-  .hero-portrait__tint[data-ready="true"] {
-    opacity: 0.5;
   }
   .hero-disc {
-    background: radial-gradient(
-      circle at 32% 28%,
-      #ffc58a 0%,
-      #ff8a3d 26%,
-      #f25200 60%,
-      #7a2400 100%
-    );
+    position: absolute;
+    left: 10%;
+    top: 26%;
+    width: 74%;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, #ff6f1f 0%, #c23f00 30%, transparent 60%);
   }
-  .hero-halo {
-    background: radial-gradient(closest-side, rgb(255 111 31 / 0.42), rgb(255 111 31 / 0.1) 60%, transparent);
+  /* Static colour grade + feathered edges: the cutout's sleeves are cropped in
+     the source, so they fade out instead of ending in a straight line. */
+  .hero-portrait img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    /* Never stretch: the photo keeps its own proportions inside the box. */
+    object-fit: contain;
+    object-position: top;
+    user-select: none;
+    filter: saturate(0.78) sepia(0.16) brightness(0.93) contrast(1.05);
+    mask-image:
+      linear-gradient(to bottom, #000 58%, transparent 91%),
+      linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
+    mask-composite: intersect;
   }
-  .hero-grid {
-    background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
-    background-size: 72px 72px;
-    mask-image: radial-gradient(ellipse 70% 60% at 60% 40%, #000 20%, transparent 75%);
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+    margin-top: -3.5rem;
   }
-
-  /* --- Scroll cue --------------------------------------------------------- */
-  .scroll-cue__dot {
-    animation: cue-drop 2.4s var(--ease-out-expo) 1.8s infinite;
+  .hero-field {
+    opacity: 0.55;
+    mask-image: linear-gradient(to bottom, transparent 4%, #000 30%, #000 62%, transparent 96%);
+  }
+  .hero-availability {
+    margin-top: 1.75rem;
+  }
+  .availability {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-card);
+    border: 1px solid rgb(255 145 66 / 0.4);
+    background: linear-gradient(135deg, rgb(194 63 0 / 0.38), rgb(10 10 11 / 0.85) 70%);
+  }
+  .availability svg {
+    transition: transform 300ms var(--ease-out-expo);
+  }
+  .availability:hover svg {
+    transform: translate(2px, -2px);
+  }
+  @media (min-width: 64rem) {
+    .hero-layout {
+      padding-top: 6rem;
+    }
+    .hero-name,
+    .hero-stage {
+      --first: min(18.2cqi, 27svh);
+      --last: min(14.6cqi, 20svh);
+    }
+    .hero-stage {
+      display: flex;
+      align-items: center;
+      /* What's left of the screen under the name, within sane limits. */
+      min-height: clamp(27rem, calc(100svh - 6rem - var(--first) * 0.86 - var(--last) * 1.02), 58cqi);
+    }
+    .hero-figure {
+      position: absolute;
+      left: auto;
+      right: -1.5cqi;
+      top: calc(var(--overlap) * -1);
+      translate: none;
+      width: auto;
+      /* 8% taller than its space, growing downwards from a fixed top edge, so
+         the name stays as readable. The extra length is the faded-out hem. */
+      height: calc((100% + var(--overlap)) * 1.08);
+      margin: 0;
+    }
+    .hero-copy {
+      width: 40cqi;
+      margin: 0;
+      padding-block: 2rem;
+    }
   }
 
   /* --- Skill orb ---------------------------------------------------------- */
   .skill-orb {
-    position: relative;
-    isolation: isolate;
     display: grid;
     place-items: center;
     aspect-ratio: 1;
     border-radius: 9999px;
     color: var(--color-fog-50);
-    transition: transform 400ms var(--ease-out-expo);
-    -webkit-tap-highlight-color: transparent;
-  }
-  .skill-orb[data-status="building"] {
     border: 1.5px solid transparent;
     background:
       linear-gradient(var(--color-ink-850), var(--color-ink-850)) padding-box,
       var(--gradient-ember) border-box;
-  }
-  .skill-orb[data-status="learning"] {
-    border: 1.5px dashed rgb(255 145 66 / 0.55);
-    background-color: var(--color-ink-900);
-  }
-  .skill-orb::before {
-    content: "";
-    position: absolute;
-    inset: -28%;
-    z-index: -1;
-    border-radius: inherit;
-    background: radial-gradient(closest-side, rgb(255 111 31 / 0.38), transparent);
-    opacity: 0;
-    transition: opacity 400ms ease;
-  }
-  .skill-orb[data-active="true"] {
-    transform: translateY(-4px) scale(1.04);
-  }
-  .skill-orb[data-active="true"]::before {
-    opacity: 1;
-  }
-
-  .legend-ring {
-    display: inline-block;
-    width: 0.875rem;
-    height: 0.875rem;
-    border-radius: 9999px;
-  }
-  .legend-ring[data-status="building"] {
-    border: 1.5px solid transparent;
-    background:
-      linear-gradient(var(--color-ink-950), var(--color-ink-950)) padding-box,
-      var(--gradient-ember) border-box;
-  }
-  .legend-ring[data-status="learning"] {
-    border: 1.5px dashed rgb(255 145 66 / 0.7);
   }
 }
 
@@ -649,42 +773,6 @@
   }
   100% {
     transform: translate3d(8%, -5%, 0) scale(0.96);
-  }
-}
-
-@keyframes glow-in {
-  0% {
-    opacity: 0;
-  }
-  45% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0.35;
-  }
-}
-
-@keyframes glow-breathe {
-  0%,
-  100% {
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 0.55;
-  }
-}
-
-@keyframes cue-drop {
-  0% {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(260%);
-    opacity: 0;
   }
 }
 
@@ -707,18 +795,14 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .blob,
-  .glow-text__layer,
-  .scroll-cue__dot {
+  .blob {
     animation: none !important;
   }
-  .btn:hover,
-  .skill-orb[data-active="true"] {
+  .btn:hover {
     transform: none;
   }
-  .collage-card:hover,
-  .collage-card:focus-within,
-  .focus-card:hover {
-    translate: none;
+  .collage-media:hover .collage-media__hint,
+  .availability:hover svg {
+    transform: none;
   }
 }

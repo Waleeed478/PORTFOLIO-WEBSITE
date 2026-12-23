@@ -1,12 +1,12 @@
 /**
  * All site copy lives here so content can be swapped without touching layout.
- * Body copy is the owner's own wording, verbatim. Anything marked
- * [PLACEHOLDER: …] is still needed.
  */
 
 export const site = {
   name: 'Mohammed Waleed Hasan',
-  eyebrow: 'AI / ML · Real estate automation',
+  // The hero sets the name in two weights: `first` always sits clear of the
+  // photo, `last` is the big wordmark the photo overlaps.
+  heroName: { first: 'Mohammed', last: 'Waleed Hasan' },
   // Rendered as: "AI Automation Engineer — building systems for real estate"
   identity: {
     role: 'AI Automation Engineer',
@@ -14,38 +14,38 @@ export const site = {
     highlight: 'real estate',
   },
   heroCtas: {
-    primary: { label: 'See the demo builds', href: '#proof' },
+    primary: { label: 'See the demo builds', href: '#work' },
     secondary: { label: "Let's talk automation", href: '#contact' },
   },
+  availability: { label: 'Available for', value: 'Freelance automation work', href: '#contact' },
+  nav: [
+    { label: 'About', href: '#about' },
+    { label: 'Focus', href: '#focus' },
+    { label: 'Process', href: '#process' },
+    { label: 'Work', href: '#work' },
+    { label: 'Contact', href: '#contact' },
+  ],
 };
 
-/* ---------------------------------------------------------------- 02 Intro */
+/* ------------------------------------------------------------------- About */
 export const intro = {
-  index: '02',
-  eyebrow: 'Intro',
-  // Split only so the second sentence can be emphasised — wording unchanged.
-  lead:
-    'Final-year B.Tech student in Artificial Intelligence and Machine Learning at ACE College of Engineering (Kerala Technological University) and a ',
-  leadHighlight: 'freelance AI automation developer',
+  title: 'About',
+  lead: 'Final-year B.Tech AI & ML student and ',
+  leadHighlight: 'freelance AI automation engineer',
   leadEnd: ' based in Kerala, India.',
-  statement:
-    'I build production-grade RAG pipelines, enterprise n8n workflow architectures, and intelligent lead-qualification bots.',
+  statement: 'I build n8n workflows, FastAPI backends, and RAG / LLM pipelines, with a focus on real estate automation.',
   facts: [
     { label: 'Studying', value: 'B.Tech, Artificial Intelligence & Machine Learning — final year' },
     { label: 'College', value: 'ACE College of Engineering (Kerala Technological University)' },
     { label: 'Based in', value: 'Kerala, India' },
-    { label: 'Working as', value: 'Freelance AI automation developer' },
+    { label: 'Working as', value: 'Freelance AI automation engineer' },
   ],
 };
 
-/* ---------------------------------------------------------------- 03 Focus */
-export const focusSection = {
-  index: '03',
-  eyebrow: 'Focus',
-  title: 'Focus areas',
-};
+/* ------------------------------------------------------------------- Focus */
+export const focusSection = { title: 'Focus areas' };
 
-/** `icon` keys map to src/components/focus/focusIcons.js. Tags are taken from each description. */
+/** `icon` keys map to ICONS in src/components/focus/FocusCard.jsx. Tags are taken from each description. */
 export const focusAreas = [
   {
     id: 'automation',
@@ -78,34 +78,52 @@ export const focusAreas = [
   },
 ];
 
-/* --------------------------------------------------------------- 04 Skills */
-/** status: 'building' → "Building with", 'learning' → "Learning". No percentages. */
-export const SKILL_STATUS_LABEL = {
-  building: 'Building with',
-  learning: 'Learning',
-};
+/* ----------------------------------------------------------------- Process */
+export const processSection = { title: 'How I work' };
 
-export const skillsSection = {
-  index: '04',
-  eyebrow: 'Skills',
-  title: 'What I build with — and what I’m learning.',
-  lead: 'No proficiency bars. Hover or tap a tool to see where it sits right now.',
-};
-
-export const skills = [
-  { id: 'n8n', name: 'n8n', status: 'building' },
-  { id: 'docker', name: 'Docker', status: 'building' },
-  { id: 'rag', name: 'RAG', status: 'learning' },
-  { id: 'llms', name: 'LLMs', status: 'learning' },
-  { id: 'fastapi', name: 'FastAPI', status: 'learning' },
-  { id: 'sql', name: 'SQL', status: 'learning' },
+/** `icon` keys map to ICONS in src/sections/Process.jsx. */
+export const processSteps = [
+  {
+    id: 'discover',
+    icon: 'search',
+    title: 'Discover',
+    description: 'Walk through how the work happens today and find the steps worth automating.',
+  },
+  {
+    id: 'design',
+    icon: 'route',
+    title: 'Design',
+    description: 'Map the workflow, the data it touches, and what should happen when something fails.',
+  },
+  {
+    id: 'automate',
+    icon: 'workflow',
+    title: 'Automate',
+    description: 'Build it with n8n, Python and LLMs, then test it on realistic inputs.',
+  },
+  {
+    id: 'deliver',
+    icon: 'send',
+    title: 'Deliver',
+    description: 'Deploy, document and hand over, so you know how to run it.',
+  },
 ];
 
-/* ---------------------------------------------------------------- 05 Proof */
+/* --------------------------------------------------------------- Skills */
+export const skillsSection = { title: 'What I build with' };
+
+/** `id` maps to an icon in src/components/skills/skillIcons.jsx. */
+export const skills = [
+  { id: 'n8n', name: 'n8n' },
+  { id: 'fastapi', name: 'FastAPI' },
+  { id: 'rag', name: 'RAG' },
+  { id: 'sql', name: 'SQL' },
+  { id: 'docker', name: 'Docker' },
+];
+
+/* -------------------------------------------------------------------- Work */
 export const proofSection = {
-  index: '05',
-  eyebrow: 'Proof',
-  title: 'Demo builds',
+  title: 'Featured work',
   lead: 'Working prototypes built to show each pipeline end to end. These are demo builds — not client deliverables.',
 };
 
@@ -142,10 +160,8 @@ export const demos = [
   },
 ];
 
-/* ------------------------------------------------------------- 06 Capstone */
 export const capstone = {
-  index: '06',
-  eyebrow: 'Capstone',
+  label: 'Final-year capstone',
   title: 'Automated Document Compliance Check Engine',
   role: 'Lead Developer / Creator',
   status: 'In progress (Final-year capstone)',
@@ -154,10 +170,24 @@ export const capstone = {
   stack: ['PyMuPDF', 'Nougat', 'Sentence-Transformers', 'FAISS'],
 };
 
-/* -------------------------------------------------------------- 07 Contact */
+/** Projects shown as a text card (no media). */
+export const otherProjects = [
+  {
+    id: 'system-guardian',
+    title: 'System Guardian',
+    label: 'macOS app',
+    description: 'A utility that runs locally on a Mac and keeps an eye on three things:',
+    features: [
+      'Live RAM usage',
+      'Whether automations are still running, checked through connected URLs and API-key endpoints',
+      'System vulnerabilities and threats',
+    ],
+    credit: 'Concept and design are mine, built with Claude.',
+  },
+];
+
+/* -------------------------------------------------------------- Contact */
 export const contact = {
-  index: '07',
-  eyebrow: 'Contact',
   title: "Let's talk automation.",
   lead: 'Open to roles, freelance projects, and conversations about automation.',
   email: 'mohammedwaleed1786@gmail.com',
@@ -167,9 +197,9 @@ export const contact = {
     downloadName: 'Mohammed-Waleed-Hasan-CV.pdf',
   },
   links: [
-    // The URL supplied as "LinkedIn" is a GitHub profile, so it's shown as GitHub.
+    { id: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/919037512005' },
+    { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/mohammad-waleed-aba14832b' },
     { id: 'github', label: 'GitHub', href: 'https://github.com/Waleeed478' },
-    { id: 'linkedin', label: 'LinkedIn', href: null, placeholder: '[PLACEHOLDER: LinkedIn profile URL]' },
     { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/wazzeee.ai/' },
   ],
 };
